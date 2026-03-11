@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%232dd4bf%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link">
+              <i class="fas fa-calendar-check"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance.html" class="nav-link">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="classes.html" class="nav-link">
+              <i class="fas fa-chalkboard"></i>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="calendar.html" class="nav-link">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="timetable.html" class="nav-link">
+              <i class="fas fa-clock"></i>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link active">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Notifications</h1>
+          <p>Stay updated with your latest activities</p>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-outline">
+            <i class="fas fa-check-double"></i>
+            Mark All as Read
+          </button>
+          <button class="btn btn-outline">
+            <i class="fas fa-cog"></i>
+            Settings
+          </button>
+        </div>
+      </header>
+
+      <div class="grid grid-3">
+        <!-- Notifications List -->
+        <div class="card" style="grid-column: span 2;">
+          <div style="display: flex; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color);">
+            <button class="btn btn-primary" style="border-radius: var(--radius-md) var(--radius-md) 0 0; border-bottom: 3px solid var(--primary-dark);">
+              All (12)
+            </button>
+            <button class="btn btn-outline" style="border-radius: var(--radius-md) var(--radius-md) 0 0; border: none;">
+              Unread (5)
+            </button>
+            <button class="btn btn-outline" style="border-radius: var(--radius-md) var(--radius-md) 0 0; border: none;">
+              Appointments (3)
+            </button>
+            <button class="btn btn-outline" style="border-radius: var(--radius-md) var(--radius-md) 0 0; border: none;">
+              Attendance (2)
+            </button>
+          </div>
+
+          <!-- Notification Items -->
+          <div style="display: flex; flex-direction: column; gap: 1px; background: var(--border-color);">
+            <!-- Unread Notification -->
+            <div style="background: #f0fdf4; padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+              <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-calendar-check" style="color: var(--primary-dark); font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600;">Appointment Confirmed</h4>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 12px; color: var(--text-gray);">2 hours ago</span>
+                    <div style="width: 8px; height: 8px; background: var(--primary-green); border-radius: 50%;"></div>
+                  </div>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">Your appointment with Ms. Rodriguez on March 15, 2026 at 10:00 AM has been confirmed.</p>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">View Details</button>
+                  <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Dismiss</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unread Notification -->
+            <div style="background: #f0fdf4; padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+              <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-clipboard-check" style="color: #3b82f6; font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600;">Attendance Marked</h4>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 12px; color: var(--text-gray);">5 hours ago</span>
+                    <div style="width: 8px; height: 8px; background: var(--primary-green); border-radius: 50%;"></div>
+                  </div>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">You have been marked present for Mathematics class today.</p>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Dismiss</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Read Notification -->
+            <div style="background: var(--bg-white); padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--bg-light)'" onmouseout="this.style.background='var(--bg-white)'">
+              <div style="width: 48px; height: 48px; background: #fef3c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-bell" style="color: #f59e0b; font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-gray);">Reminder: Submit Project</h4>
+                  <span style="font-size: 12px; color: var(--text-gray);">1 day ago</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">Don't forget to submit your Mathematics project by Friday, March 17, 2026.</p>
+              </div>
+            </div>
+
+            <!-- Read Notification -->
+            <div style="background: var(--bg-white); padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--bg-light)'" onmouseout="this.style.background='var(--bg-white)'">
+              <div style="width: 48px; height: 48px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-exclamation-triangle" style="color: #ef4444; font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-gray);">Attendance Alert</h4>
+                  <span style="font-size: 12px; color: var(--text-gray);">2 days ago</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">You were marked late for Chemistry class on March 9, 2026.</p>
+              </div>
+            </div>
+
+            <!-- Read Notification -->
+            <div style="background: var(--bg-white); padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--bg-light)'" onmouseout="this.style.background='var(--bg-white)'">
+              <div style="width: 48px; height: 48px; background: #f3e5f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-trophy" style="color: #8e44ad; font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-gray);">Achievement Unlocked</h4>
+                  <span style="font-size: 12px; color: var(--text-gray);">3 days ago</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">Congratulations! You've maintained 95%+ attendance for 3 consecutive months.</p>
+              </div>
+            </div>
+
+            <!-- Read Notification -->
+            <div style="background: var(--bg-white); padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--bg-light)'" onmouseout="this.style.background='var(--bg-white)'">
+              <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-calendar-times" style="color: var(--primary-dark); font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-gray);">Appointment Rescheduled</h4>
+                  <span style="font-size: 12px; color: var(--text-gray);">5 days ago</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">Your appointment with Mr. Santos has been rescheduled to March 18, 2026 at 2:00 PM.</p>
+              </div>
+            </div>
+
+            <!-- Read Notification -->
+            <div style="background: var(--bg-white); padding: 16px; display: flex; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--bg-light)'" onmouseout="this.style.background='var(--bg-white)'">
+              <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-info-circle" style="color: #3b82f6; font-size: 20px;"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-gray);">System Update</h4>
+                  <span style="font-size: 12px; color: var(--text-gray);">1 week ago</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 8px;">The SAO E-Record system has been updated with new features. Check out what's new!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Load More -->
+          <div style="text-align: center; margin-top: 24px;">
+            <button class="btn btn-outline">
+              <i class="fas fa-sync-alt"></i>
+              Load More Notifications
+            </button>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Notification Settings</h3>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Appointments</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Get notified about appointments</p>
+              </div>
+              <label style="position: relative; display: inline-block; width: 48px; height: 24px;">
+                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-green); transition: .4s; border-radius: 24px;"></span>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Attendance</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Get notified about attendance</p>
+              </div>
+              <label style="position: relative; display: inline-block; width: 48px; height: 24px;">
+                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-green); transition: .4s; border-radius: 24px;"></span>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Reminders</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Get reminder notifications</p>
+              </div>
+              <label style="position: relative; display: inline-block; width: 48px; height: 24px;">
+                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-green); transition: .4s; border-radius: 24px;"></span>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Email Notifications</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Receive notifications via email</p>
+              </div>
+              <label style="position: relative; display: inline-block; width: 48px; height: 24px;">
+                <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border-color); transition: .4s; border-radius: 24px;"></span>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">SMS Notifications</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Receive notifications via SMS</p>
+              </div>
+              <label style="position: relative; display: inline-block; width: 48px; height: 24px;">
+                <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border-color); transition: .4s; border-radius: 24px;"></span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+            Save Settings
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

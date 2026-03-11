@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAO Dashboard - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%23799851%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="sao-dashboard.html" class="nav-link active">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="sao-sections.html" class="nav-link">
+              <i class="fas fa-folder-open"></i>
+              <span>Section Folders</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="sao-appointments.html" class="nav-link">
+              <i class="fas fa-calendar-check"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="sao-disciplinary.html" class="nav-link">
+              <i class="fas fa-gavel"></i>
+              <span>Disciplinary Records</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>SAO Dashboard</h1>
+          <p>Students Affairs Office Management</p>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-outline">
+            <i class="fas fa-download"></i>
+            Export Report
+          </button>
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            New Appointment
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fas fa-folder"></i>
+          </div>
+          <div class="stat-content">
+            <h3>42</h3>
+            <p>Section Folders</p>
+            <span class="stat-trend">All Sections</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stat-content">
+            <h3>28</h3>
+            <p>Appointments</p>
+            <span class="stat-trend up">↑ 12% this month</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="stat-content">
+            <h3>15</h3>
+            <p>Pending Cases</p>
+            <span class="stat-trend">Requires Action</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="stat-content">
+            <h3>47</h3>
+            <p>Emails Sent</p>
+            <span class="stat-trend">This Week</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-2">
+        <!-- Section Folders Overview -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Section Folders</h3>
+              <p class="card-subtitle">Quick access to all sections</p>
+            </div>
+            <button class="btn btn-outline">View All</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--secondary-green)'" onmouseout="this.style.background='var(--bg-light)'">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; background: var(--primary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i class="fas fa-folder" style="color: white;"></i>
+                </div>
+                <div>
+                  <h4 style="font-size: 14px; font-weight: 600;">Grade 11 STEM A</h4>
+                  <p style="font-size: 12px; color: var(--text-gray);">42 students</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; font-size: 11px;">
+                <span class="badge badge-success">3 Officers</span>
+                <span class="badge badge-warning">2 Cases</span>
+              </div>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--secondary-green)'" onmouseout="this.style.background='var(--bg-light)'">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; background: var(--accent-teal); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i class="fas fa-folder" style="color: white;"></i>
+                </div>
+                <div>
+                  <h4 style="font-size: 14px; font-weight: 600;">Grade 11 STEM B</h4>
+                  <p style="font-size: 12px; color: var(--text-gray);">38 students</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; font-size: 11px;">
+                <span class="badge badge-success">4 Officers</span>
+                <span class="badge badge-success">0 Cases</span>
+              </div>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--secondary-green)'" onmouseout="this.style.background='var(--bg-light)'">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; background: var(--accent-sage); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i class="fas fa-folder" style="color: white;"></i>
+                </div>
+                <div>
+                  <h4 style="font-size: 14px; font-weight: 600;">Grade 12 ABM A</h4>
+                  <p style="font-size: 12px; color: var(--text-gray);">35 students</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; font-size: 11px;">
+                <span class="badge badge-success">5 Officers</span>
+                <span class="badge badge-warning">1 Case</span>
+              </div>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--secondary-green)'" onmouseout="this.style.background='var(--bg-light)'">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; background: var(--primary-dark); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i class="fas fa-folder" style="color: white;"></i>
+                </div>
+                <div>
+                  <h4 style="font-size: 14px; font-weight: 600;">Grade 10 Section C</h4>
+                  <p style="font-size: 12px; color: var(--text-gray);">40 students</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; font-size: 11px;">
+                <span class="badge badge-success">4 Officers</span>
+                <span class="badge badge-danger">3 Cases</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Appointments -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recent Appointments</h3>
+              <p class="card-subtitle">Latest scheduled meetings</p>
+            </div>
+            <button class="btn btn-outline">View All</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--warning);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Juan Dela Cruz</h4>
+                <span class="badge badge-warning">Pending</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-exclamation-circle"></i> Violation - Tardiness
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-calendar"></i> Mar 15, 2026 at 10:00 AM
+              </p>
+            </div>
+
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--success);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Maria Santos</h4>
+                <span class="badge badge-success">Confirmed</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-clipboard-check"></i> Attendance Matter
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-calendar"></i> Mar 18, 2026 at 2:00 PM
+              </p>
+            </div>
+
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--danger);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Pedro Garcia</h4>
+                <span class="badge badge-danger">Urgent</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-ban"></i> Violation - Misconduct
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-calendar"></i> Mar 12, 2026 at 3:00 PM
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disciplinary Cases Table -->
+      <div class="card" style="margin-top: 24px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Pending Disciplinary Cases</h3>
+            <p class="card-subtitle">Cases requiring action</p>
+          </div>
+          <button class="btn btn-primary">
+            <i class="fas fa-envelope"></i>
+            Send Disciplinary Email
+          </button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Grade & Section</th>
+                <th>Violation Type</th>
+                <th>Date Reported</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/student1.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23799851%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Juan Dela Cruz</span>
+                  </div>
+                </td>
+                <td>Grade 11 - STEM A</td>
+                <td><span class="badge badge-warning">Tardiness</span></td>
+                <td>Mar 10, 2026</td>
+                <td><span class="badge badge-warning">Pending</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">
+                      <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/student2.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23799851%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Pedro Garcia</span>
+                  </div>
+                </td>
+                <td>Grade 10 - Section C</td>
+                <td><span class="badge badge-danger">Misconduct</span></td>
+                <td>Mar 9, 2026</td>
+                <td><span class="badge badge-danger">Urgent</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">
+                      <i class="fas fa-envelope"></i>
+                    </button>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

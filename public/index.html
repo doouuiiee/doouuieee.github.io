@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAO E-Record Filing System - Cordova Catholic School</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      background: linear-gradient(rgba(36, 69, 57, 0.92), rgba(55, 68, 38, 0.88)), 
+                  url('https://random-gray-6ix7wliexl.edgeone.app/IMG_9225.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-section img {
+      height: 50px;
+      width: auto;
+    }
+
+    .logo-section h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-nav {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-login {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-login:hover {
+      background: white;
+      color: var(--primary-dark);
+    }
+
+    .btn-register {
+      background: var(--secondary-green);
+      border: 2px solid var(--secondary-green);
+      color: var(--primary-darker);
+    }
+
+    .btn-register:hover {
+      background: white;
+      border-color: white;
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      color: white;
+    }
+
+    .school-logo-large {
+      width: 180px;
+      height: 180px;
+      margin-bottom: 40px;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    }
+
+    .hero-content h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      line-height: 1.2;
+    }
+
+    .hero-content h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--secondary-green);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-description {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-cta {
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: none;
+    }
+
+    .btn-primary-cta {
+      background: var(--secondary-green);
+      color: var(--primary-darker);
+      box-shadow: 0 8px 24px rgba(159, 184, 120, 0.4);
+    }
+
+    .btn-primary-cta:hover {
+      background: white;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary-cta {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary-cta:hover {
+      background: white;
+      color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 16px 24px;
+      }
+
+      .logo-section h1 {
+        font-size: 14px;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .hero-content h2 {
+        font-size: 28px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .school-logo-large {
+        width: 120px;
+        height: 120px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 20px;
+      }
+
+      .btn-cta {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-section">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo-section">
+        <img src="https://strategic-azure-2e1tmo9cyy.edgeone.app/IMG_3170.png" alt="Cordova Catholic School Logo">
+        <h1>Cordova Catholic School</h1>
+      </div>
+      <div class="nav-buttons">
+        <a href="login.html" class="btn-nav btn-login">
+          <ion-icon name="log-in-outline"></ion-icon>
+          Login
+        </a>
+        <a href="register-select.html" class="btn-nav btn-register">
+          <ion-icon name="person-add-outline"></ion-icon>
+          Register
+        </a>
+      </div>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <img src="https://strategic-azure-2e1tmo9cyy.edgeone.app/IMG_3170.png" alt="School Logo" class="school-logo-large">
+      
+      <h1>Cordova Catholic School</h1>
+      <h2>Multipurpose Cooperative</h2>
+      
+      <p class="hero-subtitle">SAO E-Record Filing System</p>
+      
+      <p class="hero-description">
+        A comprehensive digital platform designed to manage student records, track attendance, 
+        and handle disciplinary actions efficiently and securely.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="login.html" class="btn-cta btn-primary-cta">
+          <ion-icon name="enter-outline" style="font-size: 24px;"></ion-icon>
+          Access Portal
+        </a>
+        <a href="register-select.html" class="btn-cta btn-secondary-cta">
+          <ion-icon name="person-add-outline" style="font-size: 24px;"></ion-icon>
+          Create Account
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

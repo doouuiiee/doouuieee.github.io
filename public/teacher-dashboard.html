@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%23799851%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="teacher-dashboard.html" class="nav-link active">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="teacher-sections.html" class="nav-link">
+              <i class="fas fa-users-class"></i>
+              <span>My Sections</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="teacher-subjects.html" class="nav-link">
+              <i class="fas fa-book"></i>
+              <span>My Subjects</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="teacher-officers.html" class="nav-link">
+              <i class="fas fa-user-tie"></i>
+              <span>Class Officers</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Teacher Dashboard</h1>
+          <p>Welcome back, Ms. Rodriguez</p>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search students...">
+          </div>
+          <button class="icon-btn">
+            <i class="fas fa-bell"></i>
+            <span class="badge">5</span>
+          </button>
+          <div class="user-profile">
+            <img src="assets/teacher-avatar.jpg" alt="Teacher" class="user-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Ccircle fill=%22%23799851%22 cx=%2220%22 cy=%2220%22 r=%2220%22/%3E%3C/svg%3E'">
+            <div class="user-info">
+              <h4>Ms. Rodriguez</h4>
+              <p>Teacher</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-content">
+            <h3>42</h3>
+            <p>Total Students</p>
+            <span class="stat-trend">Advisory Section</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fas fa-book"></i>
+          </div>
+          <div class="stat-content">
+            <h3>5</h3>
+            <p>Subjects Handled</p>
+            <span class="stat-trend">Active Classes</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="stat-content">
+            <h3>7</h3>
+            <p>Class Officers</p>
+            <span class="stat-trend">Assigned</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="stat-content">
+            <h3>12</h3>
+            <p>Pending Messages</p>
+            <span class="stat-trend">Unread</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-2">
+        <!-- Advisory Section -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">My Advisory Section</h3>
+              <p class="card-subtitle">Grade 11 - STEM A</p>
+            </div>
+            <button class="btn btn-primary">Manage Section</button>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;">
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Total Students</p>
+              <h3 style="font-size: 24px; font-weight: 700; color: var(--primary-dark);">42</h3>
+            </div>
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Avg. Attendance</p>
+              <h3 style="font-size: 24px; font-weight: 700; color: var(--success);">94.5%</h3>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Class Officers</h4>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--bg-light); border-radius: var(--radius-md);">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="assets/student1.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23799851%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                  <div>
+                    <p style="font-size: 14px; font-weight: 600;">Juan Dela Cruz</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">President</p>
+                  </div>
+                </div>
+                <span class="badge badge-success">Active</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--bg-light); border-radius: var(--radius-md);">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img src="assets/student2.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23799851%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                  <div>
+                    <p style="font-size: 14px; font-weight: 600;">Maria Santos</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">Vice President</p>
+                  </div>
+                </div>
+                <span class="badge badge-success">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" style="width: 100%;">
+            <i class="fas fa-user-plus"></i>
+            Assign Class Officers
+          </button>
+        </div>
+
+        <!-- Subjects Handled -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Subjects Handled</h3>
+              <p class="card-subtitle">Current semester</p>
+            </div>
+            <button class="btn btn-outline">View All</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--primary-green);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Mathematics</h4>
+                <span class="badge badge-success">Active</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 8px;">Grade 11 - STEM A</p>
+              <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-gray);">
+                <span><i class="fas fa-users"></i> 42 students</span>
+                <span><i class="fas fa-clock"></i> MWF 8:00 AM</span>
+              </div>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--accent-teal);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Mathematics</h4>
+                <span class="badge badge-success">Active</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 8px;">Grade 11 - STEM B</p>
+              <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-gray);">
+                <span><i class="fas fa-users"></i> 38 students</span>
+                <span><i class="fas fa-clock"></i> TTH 10:00 AM</span>
+              </div>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--accent-sage);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Statistics</h4>
+                <span class="badge badge-success">Active</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 8px;">Grade 12 - STEM A</p>
+              <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-gray);">
+                <span><i class="fas fa-users"></i> 35 students</span>
+                <span><i class="fas fa-clock"></i> MWF 1:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Notifications -->
+      <div class="card" style="margin-top: 24px;">
+        <div class="card-header">
+          <h3 class="card-title">Recent Notifications</h3>
+          <button class="btn btn-outline">View All</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Message</th>
+                <th>From</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-info">System</span></td>
+                <td>New student enrolled in your advisory section</td>
+                <td>Admin Office</td>
+                <td>Mar 11, 2026</td>
+                <td><span class="badge badge-warning">Unread</span></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-success">Attendance</span></td>
+                <td>Daily attendance submitted for Grade 11 STEM A</td>
+                <td>Class President</td>
+                <td>Mar 11, 2026</td>
+                <td><span class="badge badge-gray">Read</span></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-danger">Alert</span></td>
+                <td>Student absence alert - Juan Dela Cruz</td>
+                <td>SAO Office</td>
+                <td>Mar 10, 2026</td>
+                <td><span class="badge badge-gray">Read</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master List - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%232dd4bf%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link">
+              <i class="fas fa-calendar-check"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance.html" class="nav-link">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="classes.html" class="nav-link">
+              <i class="fas fa-chalkboard"></i>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link active">
+              <i class="fas fa-users"></i>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="calendar.html" class="nav-link">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="timetable.html" class="nav-link">
+              <i class="fas fa-clock"></i>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Student Master List</h1>
+          <p>Complete list of all students in the system</p>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-outline">
+            <i class="fas fa-download"></i>
+            Export CSV
+          </button>
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Add Student
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <div class="grid grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-content">
+            <h3>1,247</h3>
+            <p>Total Students</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="stat-content">
+            <h3>1,198</h3>
+            <p>Active Students</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="stat-content">
+            <h3>42</h3>
+            <p>Total Sections</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fas fa-user-times"></i>
+          </div>
+          <div class="stat-content">
+            <h3>49</h3>
+            <p>Inactive Students</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters and Table -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px; min-width: 150px;">
+              <option>All Grade Levels</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+              <option>Grade 12</option>
+            </select>
+
+            <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px; min-width: 150px;">
+              <option>All Sections</option>
+              <option>Section A</option>
+              <option>Section B</option>
+              <option>Section C</option>
+              <option>Section D</option>
+            </select>
+
+            <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px; min-width: 150px;">
+              <option>All Strands</option>
+              <option>STEM</option>
+              <option>ABM</option>
+              <option>HUMSS</option>
+              <option>GAS</option>
+            </select>
+
+            <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px; min-width: 150px;">
+              <option>All Status</option>
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+          </div>
+
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search students...">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox">
+                </th>
+                <th>LRN</th>
+                <th>Student Name</th>
+                <th>Grade Level</th>
+                <th>Section</th>
+                <th>Strand</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>123456789012</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/avatar1.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%232dd4bf%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Juan Dela Cruz</span>
+                  </div>
+                </td>
+                <td>Grade 11</td>
+                <td>STEM - A</td>
+                <td>STEM</td>
+                <td>Male</td>
+                <td>juan.delacruz@student.ccs.edu</td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-eye" style="font-size: 14px;"></i>
+                    </button>
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-edit" style="font-size: 14px;"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>123456789013</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/avatar2.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%233b82f6%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Maria Santos</span>
+                  </div>
+                </td>
+                <td>Grade 11</td>
+                <td>STEM - A</td>
+                <td>STEM</td>
+                <td>Female</td>
+                <td>maria.santos@student.ccs.edu</td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-eye" style="font-size: 14px;"></i>
+                    </button>
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-edit" style="font-size: 14px;"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>123456789014</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/avatar3.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23f59e0b%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Pedro Garcia</span>
+                  </div>
+                </td>
+                <td>Grade 12</td>
+                <td>ABM - B</td>
+                <td>ABM</td>
+                <td>Male</td>
+                <td>pedro.garcia@student.ccs.edu</td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-eye" style="font-size: 14px;"></i>
+                    </button>
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-edit" style="font-size: 14px;"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>123456789015</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/avatar4.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%238e44ad%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Ana Reyes</span>
+                  </div>
+                </td>
+                <td>Grade 10</td>
+                <td>Section C</td>
+                <td>-</td>
+                <td>Female</td>
+                <td>ana.reyes@student.ccs.edu</td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-eye" style="font-size: 14px;"></i>
+                    </button>
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-edit" style="font-size: 14px;"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>123456789016</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="assets/avatar5.jpg" alt="Student" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%2316a085%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+                    <span style="font-weight: 600;">Carlos Mendoza</span>
+                  </div>
+                </td>
+                <td>Grade 11</td>
+                <td>HUMSS - A</td>
+                <td>HUMSS</td>
+                <td>Male</td>
+                <td>carlos.mendoza@student.ccs.edu</td>
+                <td><span class="badge badge-warning">Inactive</span></td>
+                <td>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-eye" style="font-size: 14px;"></i>
+                    </button>
+                    <button class="icon-btn" style="width: 32px; height: 32px;">
+                      <i class="fas fa-edit" style="font-size: 14px;"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px;">
+          <p style="font-size: 14px; color: var(--text-gray);">Showing 1 to 5 of 1,247 entries</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-outline" style="padding: 8px 12px;">Previous</button>
+            <button class="btn btn-primary" style="padding: 8px 12px;">1</button>
+            <button class="btn btn-outline" style="padding: 8px 12px;">2</button>
+            <button class="btn btn-outline" style="padding: 8px 12px;">3</button>
+            <button class="btn btn-outline" style="padding: 8px 12px;">...</button>
+            <button class="btn btn-outline" style="padding: 8px 12px;">250</button>
+            <button class="btn btn-outline" style="padding: 8px 12px;">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

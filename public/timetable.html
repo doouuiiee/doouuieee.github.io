@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%232dd4bf%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link">
+              <i class="fas fa-calendar-check"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance.html" class="nav-link">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="classes.html" class="nav-link">
+              <i class="fas fa-chalkboard"></i>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="calendar.html" class="nav-link">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="timetable.html" class="nav-link active">
+              <i class="fas fa-clock"></i>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Class Timetable</h1>
+          <p>Your weekly class schedule</p>
+        </div>
+        <div class="header-right">
+          <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px;">
+            <option>2nd Semester 2025-2026</option>
+            <option>1st Semester 2025-2026</option>
+          </select>
+          <button class="btn btn-outline">
+            <i class="fas fa-download"></i>
+            Export PDF
+          </button>
+          <button class="btn btn-primary">
+            <i class="fas fa-print"></i>
+            Print
+          </button>
+        </div>
+      </header>
+
+      <!-- Timetable Card -->
+      <div class="card">
+        <div style="overflow-x: auto;">
+          <table style="min-width: 1000px;">
+            <thead>
+              <tr>
+                <th style="width: 120px; background: var(--bg-white); position: sticky; left: 0; z-index: 10;">Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- 7:00 AM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">7:00 AM</td>
+                <td style="background: var(--bg-light); color: var(--text-gray); text-align: center;" colspan="5">
+                  <i class="fas fa-flag"></i> Flag Ceremony
+                </td>
+              </tr>
+
+              <!-- 8:00 AM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">8:00 AM</td>
+                <td>
+                  <div style="background: var(--secondary-green); padding: 12px; border-radius: var(--radius-md); border-left: 4px solid var(--primary-green);">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Mathematics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Ms. Rodriguez</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 301
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: #fef3c7; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #f59e0b;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Physics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Reyes</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 2
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: var(--secondary-green); padding: 12px; border-radius: var(--radius-md); border-left: 4px solid var(--primary-green);">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Mathematics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Ms. Rodriguez</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 301
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: #fef3c7; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #f59e0b;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Physics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Reyes</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 2
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: var(--secondary-green); padding: 12px; border-radius: var(--radius-md); border-left: 4px solid var(--primary-green);">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Mathematics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Ms. Rodriguez</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 301
+                    </p>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 10:00 AM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">10:00 AM</td>
+                <td>
+                  <div style="background: #dbeafe; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #3b82f6;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Chemistry</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Santos</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 1
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #dbeafe; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #3b82f6;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Chemistry</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Santos</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 1
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #dbeafe; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #3b82f6;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Chemistry</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Santos</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 1
+                    </p>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 11:00 AM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">11:00 AM</td>
+                <td>
+                  <div style="background: #fee2e2; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #ef4444;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Filipino</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Ms. Cruz</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 102
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: #f3e5f5; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #8e44ad;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">English</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mrs. Garcia</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 205
+p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: #fee2e2; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #ef4444;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Filipino</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Ms. Cruz</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 102
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: #f3e5f5; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #8e44ad;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">English</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mrs. Garcia</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 205
+                    </p>
+                  </div>
+                </td>
+                <td>
+                  <div style="background: #fee2e2; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #ef4444;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Filipino</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Ms. Cruz</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 102
+                    </p>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 12:00 PM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">12:00 PM</td>
+                <td style="background: var(--bg-light); color: var(--text-gray); text-align: center;" colspan="5">
+                  <i class="fas fa-utensils"></i> Lunch Break
+                </td>
+              </tr>
+
+              <!-- 1:00 PM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">1:00 PM</td>
+                <td>
+                  <div style="background: #f3e5f5; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #8e44ad;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">English</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mrs. Garcia</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 205
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #f3e5f5; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #8e44ad;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">English</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mrs. Garcia</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Room 205
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+                <td style="background: var(--bg-light);"></td>
+              </tr>
+
+              <!-- 2:00 PM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">2:00 PM</td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #fef3c7; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #f59e0b;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Physics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Reyes</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 2
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #fef3c7; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #f59e0b;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Physics</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Mr. Reyes</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Lab 2
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+              </tr>
+
+              <!-- 3:30 PM -->
+              <tr>
+                <td style="font-weight: 600; background: var(--bg-white); position: sticky; left: 0;">3:30 PM</td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #d1f2eb; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #16a085;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Physical Education</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Coach Mendoza</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Gymnasium
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+                <td>
+                  <div style="background: #d1f2eb; padding: 12px; border-radius: var(--radius-md); border-left: 4px solid #16a085;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Physical Education</h4>
+                    <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">Coach Mendoza</p>
+                    <p style="font-size: 12px; color: var(--text-gray);">
+                      <i class="fas fa-map-marker-alt"></i> Gymnasium
+                    </p>
+                  </div>
+                </td>
+                <td style="background: var(--bg-light);"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="card" style="margin-top: 24px;">
+        <h3 class="card-title" style="margin-bottom: 16px;">Subject Legend</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: var(--primary-green); border-radius: 4px;"></div>
+            <span style="font-size: 14px;">Mathematics</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #3b82f6; border-radius: 4px;"></div>
+            <span style="font-size: 14px;">Chemistry</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #8e44ad; border-radius: 4px;"></div>
+            <span style="font-size: 14px;">English</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #f59e0b; border-radius: 4px;"></div>
+            <span style="font-size: 14px;">Physics</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #ef4444; border-radius: 4px;"></div>
+            <span style="font-size: 14px;">Filipino</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 20px; height: 20px; background: #16a085; border-radius: 4px;"></div>
+            <span style="font-size: 14px;">Physical Education</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-light);
+    }
+
+    .registration-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-gray);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+
+    .back-button:hover {
+      color: var(--primary-dark);
+    }
+
+    .registration-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .registration-card {
+      background: white;
+      padding: 48px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(55, 68, 38, 0.1);
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .registration-card h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .progress-bar-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+
+    .progress-step {
+      height: 6px;
+      flex: 1;
+      max-width: 120px;
+      background: var(--border-color);
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .progress-step.active {
+      background: var(--primary-dark);
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .form-label span {
+      color: var(--danger);
+    }
+
+    .form-input, .form-select {
+      padding: 14px 16px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      transition: all 0.2s;
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      background: white;
+    }
+
+    .form-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-gray);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      padding: 20px;
+      background: var(--bg-light);
+      border-radius: 12px;
+      margin-bottom: 32px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--primary-dark);
+    }
+
+    .checkbox-group label {
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 16px;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-back {
+      background: var(--secondary-green);
+      color: var(--primary-darker);
+    }
+
+    .btn-back:hover {
+      background: var(--accent-sage);
+    }
+
+    .btn-next {
+      background: var(--primary-dark);
+      color: white;
+    }
+
+    .btn-next:hover {
+      background: var(--primary-darker);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(55, 68, 38, 0.3);
+    }
+
+    .review-section {
+      margin-bottom: 32px;
+    }
+
+    .review-section h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 20px;
+      background: var(--bg-light);
+      border-radius: 12px;
+    }
+
+    .review-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-label {
+      font-size: 12px;
+      color: var(--text-gray);
+      margin-bottom: 4px;
+    }
+
+    .review-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .registration-card {
+        padding: 32px 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="registration-container">
+    <a href="register-select.html" class="back-button">
+      <ion-icon name="arrow-back-outline" style="font-size: 20px;"></ion-icon>
+      Back to Home
+    </a>
+
+    <div class="registration-content">
+      <div class="registration-card">
+        <h1>Student Registration</h1>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div class="progress-step active" data-step="1"></div>
+          <div class="progress-step" data-step="2"></div>
+          <div class="progress-step" data-step="3"></div>
+          <div class="progress-step" data-step="4"></div>
+        </div>
+
+        <form id="registrationForm">
+          <!-- Step 1: Student Information -->
+          <div class="step active" data-step="1">
+            <h2 class="step-title">Step 1: Student Information</h2>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">LRN <span>*</span></label>
+                <input type="text" class="form-input" id="lrn" placeholder="Enter 12-digit LRN" maxlength="12" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Full Name <span>*</span></label>
+                <input type="text" class="form-input" id="fullName" placeholder="Enter full name" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email <span>*</span></label>
+                <input type="email" class="form-input" id="email" placeholder="Enter email address" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Grade Level <span>*</span></label>
+                <select class="form-select" id="gradeLevel" required>
+                  <option value="">Select Grade</option>
+                  <option value="Grade 7">Grade 7</option>
+                  <option value="Grade 8">Grade 8</option>
+                  <option value="Grade 9">Grade 9</option>
+                  <option value="Grade 10">Grade 10</option>
+                  <option value="Grade 11">Grade 11</option>
+                  <option value="Grade 12">Grade 12</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Strand <span>*</span></label>
+                <select class="form-select" id="strand" disabled>
+                  <option value="">Select Grade first</option>
+                </select>
+                <span class="form-hint">Only for Grade 11 & 12</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Section <span>*</span></label>
+                <select class="form-select" id="section" required disabled>
+                  <option value="">Select Grade first</option>
+                </select>
+                <span class="form-hint">Sections will appear based on grade/strand</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Gender <span>*</span></label>
+                <select class="form-select" id="gender" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Password <span>*</span></label>
+                <input type="password" class="form-input" id="password" placeholder="Create password" required>
+                <span class="form-hint">Default password based on your section (editable)</span>
+              </div>
+            </div>
+
+            <div class="button-group">
+              <button type="button" class="btn btn-back" onclick="window.location.href='register-select.html'">
+                <ion-icon name="arrow-back-outline" style="font-size: 20px;"></ion-icon>
+                Cancel
+              </button>
+              <button type="button" class="btn btn-next" onclick="nextStep(2)">
+                Next Step
+                <ion-icon name="arrow-forward-outline" style="font-size: 20px;"></ion-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Parent/Guardian Information -->
+          <div class="step" data-step="2">
+            <h2 class="step-title">Step 2: Parent/Guardian Information</h2>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Full Name <span>*</span></label>
+                <input type="text" class="form-input" id="parentName" placeholder="Enter parent/guardian name" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email <span>*</span></label>
+                <input type="email" class="form-input" id="parentEmail" placeholder="Enter email address" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Contact Number <span>*</span></label>
+                <input type="tel" class="form-input" id="parentContact" placeholder="Enter contact number" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Relationship <span>*</span></label>
+                <select class="form-select" id="relationship" required>
+                  <option value="">Select Relationship</option>
+                  <option value="Mother">Mother</option>
+                  <option value="Father">Father</option>
+                  <option value="Guardian">Guardian</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">Home Address <span>*</span></label>
+                <input type="text" class="form-input" id="homeAddress" placeholder="Enter complete home address" required>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="parentalConsent" required>
+              <label for="parentalConsent">
+                I hereby give my consent for my child to be registered in the SAO E-Record Filing System and agree to the terms and conditions regarding data privacy and record keeping.
+              </label>
+            </div>
+
+            <div class="button-group">
+              <button type="button" class="btn btn-back" onclick="prevStep(1)">
+                <ion-icon name="arrow-back-outline" style="font-size: 20px;"></ion-icon>
+                Back
+              </button>
+              <button type="button" class="btn btn-next" onclick="nextStep(3)">
+                Review
+                <ion-icon name="arrow-forward-outline" style="font-size: 20px;"></ion-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Review Information -->
+          <div class="step" data-step="3">
+            <h2 class="step-title">Step 3: Review Information</h2>
+
+            <div class="review-section">
+              <h3>Student Details</h3>
+              <div class="review-grid">
+                <div class="review-item">
+                  <span class="review-label">LRN:</span>
+                  <span class="review-value" id="reviewLRN">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Name:</span>
+                  <span class="review-value" id="reviewName">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Grade:</span>
+                  <span class="review-value" id="reviewGrade">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Section:</span>
+                  <span class="review-value" id="reviewSection">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Strand:</span>
+                  <span class="review-value" id="reviewStrand">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Email:</span>
+                  <span class="review-value" id="reviewEmail">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Gender:</span>
+                  <span class="review-value" id="reviewGender">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-section">
+              <h3>Parent/Guardian Details</h3>
+              <div class="review-grid">
+                <div class="review-item">
+                  <span class="review-label">Name:</span>
+                  <span class="review-value" id="reviewParentName">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Relationship:</span>
+                  <span class="review-value" id="reviewRelationship">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Contact:</span>
+                  <span class="review-value" id="reviewContact">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Email:</span>
+                  <span class="review-value" id="reviewParentEmail">-</span>
+                </div>
+                <div class="review-item" style="grid-column: span 2;">
+                  <span class="review-label">Address:</span>
+                  <span class="review-value" id="reviewAddress">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="button-group">
+              <button type="button" class="btn btn-back" onclick="prevStep(2)">
+                <ion-icon name="arrow-back-outline" style="font-size: 20px;"></ion-icon>
+                Back
+              </button>
+              <button type="submit" class="btn btn-next">
+                Submit Registration
+                <ion-icon name="checkmark-outline" style="font-size: 20px;"></ion-icon>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script>
+    let currentStep = 1;
+
+    // Section data structure
+    const sectionData = {
+      'Grade 7': ['St. Anthony', 'St. Elizabeth', 'St. Francis', 'St. Joseph', 'St. Michael', 'St. Roque', 'St. Thomas'],
+      'Grade 8': ['St. Andrew', 'St. Jude', 'St. Lorenzo', 'St. Martin', 'St. Paul', 'St. Peter'],
+      'Grade 9': ['St Agnes', 'St. Anne', 'St. Bernadette', 'St. Bridget', 'St. Monica', 'St. Therese'],
+      'Grade 10': ['St. Benedict', 'St. John', 'St. Luke', 'St. Mark', 'St. Matthew', 'St. Phillip'],
+      'Grade 11': {
+        'STEM': ['St. Gregory', 'St. Ignatius', 'St. Pedro Calungsod'],
+        'HUMSS': ['St. James', 'St. Timothy'],
+        'TVL': ['St. Hannibal'],
+        'ABM': ['St. Pio']
+      },
+      'Grade 12': {
+        'STEM': ['St. Margaret', 'St. Martha', 'St. Rita of Casia'],
+        'HUMSS': ['St. Philomena', 'St. Teresa de Avila'],
+        'TVL': ['St. Agatha'],
+        'ABM': ['St. Gertrude']
+      }
+    };
+
+    // Handle grade level change
+    document.getElementById('gradeLevel').addEventListener('change', function() {
+      const grade = this.value;
+      const strandSelect = document.getElementById('strand');
+      const sectionSelect = document.getElementById('section');
+      
+      // Reset strand and section
+      strandSelect.innerHTML = '<option value="">Select Strand</option>';
+      sectionSelect.innerHTML = '<option value="">Select Section</option>';
+      
+      if (!grade) {
+        strandSelect.disabled = true;
+        sectionSelect.disabled = true;
+        return;
+      }
+      
+      // For Grade 11 and 12, enable strand selection
+      if (grade === 'Grade 11' || grade === 'Grade 12') {
+        strandSelect.disabled = false;
+        sectionSelect.disabled = true;
+        
+        // Add strand options
+        const strands = ['STEM', 'HUMSS', 'TVL', 'ABM'];
+        strands.forEach(strand => {
+          const option = document.createElement('option');
+          option.value = strand;
+          
+          // Add full strand names
+          const strandNames = {
+            'STEM': 'STEM (Science Technology Engineering and Mathematics)',
+            'HUMSS': 'HUMSS (Humanities and Social Sciences)',
+            'TVL': 'TVL (Technical-Vocational-Livelihood)',
+            'ABM': 'ABM (Accountancy and Business Management)'
+          };
+          
+          option.textContent = strandNames[strand];
+          strandSelect.appendChild(option);
+        });
+      } else {
+        // For Grade 7-10, disable strand and populate sections directly
+        strandSelect.disabled = true;
+        strandSelect.innerHTML = '<option value="N/A">N/A (Junior High)</option>';
+        strandSelect.value = 'N/A';
+        sectionSelect.disabled = false;
+        
+        // Populate sections for junior high
+        const sections = sectionData[grade];
+        sections.forEach(section => {
+          const option = document.createElement('option');
+          option.value = section;
+          option.textContent = section;
+          sectionSelect.appendChild(option);
+        });
+      }
+    });
+
+    // Handle strand change (for Grade 11 and 12)
+    document.getElementById('strand').addEventListener('change', function() {
+      const grade = document.getElementById('gradeLevel').value;
+      const strand = this.value;
+      const sectionSelect = document.getElementById('section');
+      
+      sectionSelect.innerHTML = '<option value="">Select Section</option>';
+      
+      if (!strand || strand === 'N/A') {
+        sectionSelect.disabled = true;
+        return;
+      }
+      
+      sectionSelect.disabled = false;
+      
+      // Get sections for the selected grade and strand
+      const sections = sectionData[grade][strand];
+      sections.forEach(section => {
+        const option = document.createElement('option');
+        option.value = section;
+        option.textContent = section;
+        sectionSelect.appendChild(option);
+      });
+    });
+
+    function nextStep(step) {
+      // Hide current step
+      document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+      document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+      
+      // Show next step
+      currentStep = step;
+      document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+      document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('active');
+      
+      // Update review if going to step 3
+      if (step === 3) {
+        updateReview();
+      }
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep(step) {
+      // Hide current step
+      document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+      document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+      
+      // Show previous step
+      currentStep = step;
+      document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+      document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('active');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateReview() {
+      document.getElementById('reviewLRN').textContent = document.getElementById('lrn').value;
+      document.getElementById('reviewName').textContent = document.getElementById('fullName').value;
+      document.getElementById('reviewGrade').textContent = document.getElementById('gradeLevel').value;
+      document.getElementById('reviewSection').textContent = document.getElementById('section').value;
+      
+      const strandValue = document.getElementById('strand').value;
+      document.getElementById('reviewStrand').textContent = strandValue === 'N/A' ? 'N/A (Junior High)' : strandValue;
+      
+      document.getElementById('reviewEmail').textContent = document.getElementById('email').value;
+      document.getElementById('reviewGender').textContent = document.getElementById('gender').value;
+      
+      document.getElementById('reviewParentName').textContent = document.getElementById('parentName').value;
+      document.getElementById('reviewRelationship').textContent = document.getElementById('relationship').value;
+      document.getElementById('reviewContact').textContent = document.getElementById('parentContact').value;
+      document.getElementById('reviewParentEmail').textContent = document.getElementById('parentEmail').value;
+      document.getElementById('reviewAddress').textContent = document.getElementById('homeAddress').value;
+    }
+
+    // Handle form submission
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Registration submitted successfully!');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

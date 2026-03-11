@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Attendance - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%23799851%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance-submit.html" class="nav-link active">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Submit Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance-history.html" class="nav-link">
+              <i class="fas fa-history"></i>
+              <span>Attendance History</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Submit Daily Attendance</h1>
+          <p>Record attendance for your section</p>
+        </div>
+        <div class="header-right">
+          <div style="padding: 10px 16px; background: var(--secondary-green); border-radius: var(--radius-md); font-weight: 600; color: var(--primary-darker);">
+            <i class="fas fa-calendar"></i>
+            March 11, 2026
+          </div>
+        </div>
+      </header>
+
+      <!-- Section Info Card -->
+      <div class="card" style="margin-bottom: 24px; background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-dark) 100%); color: white; border: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">Grade 11 - STEM A</h2>
+            <p style="opacity: 0.9; font-size: 14px;">Class President - Juan Dela Cruz</p>
+          </div>
+          <div style="text-align: right;">
+            <h3 style="font-size: 32px; font-weight: 700;">42</h3>
+            <p style="opacity: 0.9; font-size: 14px;">Total Students</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="presentCount">0</h3>
+            <p>Present</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fas fa-times-circle"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="absentCount">0</h3>
+            <p>Absent</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="lateCount">0</h3>
+            <p>Late</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fas fa-file-medical"></i>
+          </div>
+          <div class="stat-content">
+            <h3 id="excusedCount">0</h3>
+            <p>Excused</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance Form -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Mark Attendance</h3>
+            <p class="card-subtitle">Select status for each student</p>
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-outline" onclick="markAll('present')">
+              <i class="fas fa-check-double"></i>
+              Mark All Present
+            </button>
+            <button class="btn btn-primary" onclick="submitAttendance()">
+              <i class="fas fa-paper-plane"></i>
+              Submit Attendance
+            </button>
+          </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+          <div class="search-box" style="flex: 1;">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search student by name or LRN..." onkeyup="filterStudents(this.value)">
+          </div>
+          <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px;">
+            <option value="">All Status</option>
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="late">Late</option>
+            <option value="excused">Excused</option>
+          </select>
+        </div>
+
+        <!-- Student List -->
+        <div id="studentList" style="display: flex; flex-direction: column; gap: 1px; background: var(--border-color); border-radius: var(--radius-md); overflow: hidden;">
+          <!-- Student Row 1 -->
+          <div class="student-row" style="background: white; padding: 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+              <img src="assets/student1.jpg" alt="Student" style="width: 48px; height: 48px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle fill=%22%23799851%22 cx=%2224%22 cy=%2224%22 r=%2224%22/%3E%3C/svg%3E'">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Juan Dela Cruz</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">LRN: 123456789012</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="attendance-btn" data-status="present" onclick="markAttendance(this, 'present')" style="padding: 8px 16px; border: 2px solid var(--success); background: white; color: var(--success); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-check"></i> Present
+              </button>
+              <button class="attendance-btn" data-status="absent" onclick="markAttendance(this, 'absent')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-times"></i> Absent
+              </button>
+              <button class="attendance-btn" data-status="late" onclick="markAttendance(this, 'late')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-clock"></i> Late
+              </button>
+              <button class="attendance-btn" data-status="excused" onclick="markAttendance(this, 'excused')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-file-medical"></i> Excused
+              </button>
+            </div>
+          </div>
+
+          <!-- Student Row 2 -->
+          <div class="student-row" style="background: white; padding: 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+              <img src="assets/student2.jpg" alt="Student" style="width: 48px; height: 48px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle fill=%22%23799851%22 cx=%2224%22 cy=%2224%22 r=%2224%22/%3E%3C/svg%3E'">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Maria Santos</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">LRN: 123456789013</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="attendance-btn" data-status="present" onclick="markAttendance(this, 'present')" style="padding: 8px 16px; border: 2px solid var(--success); background: white; color: var(--success); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-check"></i> Present
+              </button>
+              <button class="attendance-btn" data-status="absent" onclick="markAttendance(this, 'absent')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-times"></i> Absent
+              </button>
+              <button class="attendance-btn" data-status="late" onclick="markAttendance(this, 'late')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-clock"></i> Late
+              </button>
+              <button class="attendance-btn" data-status="excused" onclick="markAttendance(this, 'excused')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-file-medical"></i> Excused
+              </button>
+            </div>
+          </div>
+
+          <!-- Student Row 3 -->
+          <div class="student-row" style="background: white; padding: 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+              <img src="assets/student3.jpg" alt="Student" style="width: 48px; height: 48px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Ccircle fill=%22%23799851%22 cx=%2224%22 cy=%2224%22 r=%2224%22/%3E%3C/svg%3E'">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Pedro Garcia</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">LRN: 123456789014</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="attendance-btn" data-status="present" onclick="markAttendance(this, 'present')" style="padding: 8px 16px; border: 2px solid var(--success); background: white; color: var(--success); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-check"></i> Present
+              </button>
+              <button class="attendance-btn" data-status="absent" onclick="markAttendance(this, 'absent')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-times"></i> Absent
+              </button>
+              <button class="attendance-btn" data-status="late" onclick="markAttendance(this, 'late')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-clock"></i> Late
+              </button>
+              <button class="attendance-btn" data-status="excused" onclick="markAttendance(this, 'excused')" style="padding: 8px 16px; border: 2px solid var(--border-color); background: white; color: var(--text-gray); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                <i class="fas fa-file-medical"></i> Excused
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const statusColors = {
+      present: { border: '#799851', bg: '#9fb878', text: '#374426' },
+      absent: { border: '#ef4444', bg: '#fee2e2', text: '#991b1b' },
+      late: { border: '#f59e0b', bg: '#fef3c7', text: '#92400e' },
+      excused: { border: '#426546', bg: '#d6d4b5', text: '#244539' }
+    };
+
+    function markAttendance(button, status) {
+      const row = button.closest('.student-row');
+      const buttons = row.querySelectorAll('.attendance-btn');
+      
+      buttons.forEach(btn => {
+        btn.style.borderColor = 'var(--border-color)';
+        btn.style.background = 'white';
+        btn.style.color = 'var(--text-gray)';
+      });
+      
+      button.style.borderColor = statusColors[status].border;
+      button.style.background = statusColors[status].bg;
+      button.style.color = statusColors[status].text;
+      
+      updateCounts();
+    }
+
+    function markAll(status) {
+      document.querySelectorAll('.student-row').forEach(row => {
+        const button = row.querySelector(`[data-status="${status}"]`);
+        if (button) markAttendance(button, status);
+      });
+    }
+
+    function updateCounts() {
+      let present = 0, absent = 0, late = 0, excused = 0;
+      
+      document.querySelectorAll('.student-row').forEach(row => {
+        const buttons = row.querySelectorAll('.attendance-btn');
+        buttons.forEach(btn => {
+          if (btn.style.background !== 'white' && btn.style.background !== '') {
+            const status = btn.getAttribute('data-status');
+            if (status === 'present') present++;
+            else if (status === 'absent') absent++;
+            else if (status === 'late') late++;
+            else if (status === 'excused') excused++;
+          }
+        });
+      });
+      
+      document.getElementById('presentCount').textContent = present;
+      document.getElementById('absentCount').textContent = absent;
+      document.getElementById('lateCount').textContent = late;
+      document.getElementById('excusedCount').textContent = excused;
+    }
+
+    function submitAttendance() {
+      alert('Attendance submitted successfully!');
+    }
+
+    function filterStudents(query) {
+      const rows = document.querySelectorAll('.student-row');
+      rows.forEach(row => {
+        const name = row.querySelector('h4').textContent.toLowerCase();
+        const lrn = row.querySelector('p').textContent.toLowerCase();
+        if (name.includes(query.toLowerCase()) || lrn.includes(query.toLowerCase())) {
+          row.style.display = 'flex';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

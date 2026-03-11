@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%232dd4bf%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link">
+              <i class="fas fa-calendar-check"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance.html" class="nav-link">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="classes.html" class="nav-link">
+              <i class="fas fa-chalkboard"></i>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="calendar.html" class="nav-link active">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="timetable.html" class="nav-link">
+              <i class="fas fa-clock"></i>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Calendar</h1>
+          <p>View your schedule and upcoming events</p>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-outline">
+            <i class="fas fa-download"></i>
+            Export
+          </button>
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Add Event
+          </button>
+        </div>
+      </header>
+
+      <div class="grid grid-3">
+        <!-- Calendar -->
+        <div class="card" style="grid-column: span 2;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">March 2026</h3>
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-outline" style="padding: 8px 16px;">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="btn btn-outline" style="padding: 8px 16px;">Today</button>
+              <button class="btn btn-outline" style="padding: 8px 16px;">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden;">
+            <!-- Day Headers -->
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">SUN</div>
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">MON</div>
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">TUE</div>
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">WED</div>
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">THU</div>
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">FRI</div>
+            <div style="background: var(--bg-light); padding: 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-gray);">SAT</div>
+
+            <!-- Week 1 -->
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; color: var(--text-light);">26</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; color: var(--text-light);">27</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; color: var(--text-light);">28</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">1</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">2</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">3</span>
+              <div style="background: var(--secondary-green); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: var(--primary-dark); font-weight: 600;">Math Class</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">4</span>
+            </div>
+
+            <!-- Week 2 -->
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">5</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">6</span>
+              <div style="background: #dbeafe; padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: #3b82f6; font-weight: 600;">Science Lab</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">7</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">8</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">9</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">10</span>
+              <div style="background: var(--secondary-green); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: var(--primary-dark); font-weight: 600;">Math Class</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">11</span>
+            </div>
+
+            <!-- Week 3 -->
+            <div style="background: var(--secondary-green); padding: 12px; min-height: 100px; position: relative; border: 2px solid var(--primary-green);">
+              <span style="font-size: 14px; font-weight: 700; color: var(--primary-dark);">12</span>
+              <div style="background: var(--primary-green); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: white; font-weight: 600;">Today</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">13</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">14</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">15</span>
+              <div style="background: #fef3c7; padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: #f59e0b; font-weight: 600;">SAO Appt</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">16</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">17</span>
+              <div style="background: var(--secondary-green); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: var(--primary-dark); font-weight: 600;">Math Class</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">18</span>
+            </div>
+
+            <!-- Week 4 -->
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">19</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">20</span>
+              <div style="background: #dbeafe; padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: #3b82f6; font-weight: 600;">Science Lab</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">21</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">22</span>
+              <div style="background: #fee2e2; padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: #ef4444; font-weight: 600;">Exam</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">23</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">24</span>
+              <div style="background: var(--secondary-green); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: var(--primary-dark); font-weight: 600;">Math Class</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">25</span>
+            </div>
+
+            <!-- Week 5 -->
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">26</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">27</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">28</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">29</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">30</span>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; font-weight: 600;">31</span>
+              <div style="background: var(--secondary-green); padding: 4px 6px; border-radius: 4px; font-size: 11px; margin-top: 8px; color: var(--primary-dark); font-weight: 600;">Math Class</div>
+            </div>
+            <div style="background: var(--bg-white); padding: 12px; min-height: 100px; position: relative;">
+              <span style="font-size: 14px; color: var(--text-light);">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Upcoming Events</h3>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid var(--primary-green);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Mathematics Class</h4>
+                <span class="badge badge-success">Class</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-calendar"></i> Mar 15, 2026
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-clock"></i> 8:00 AM - 9:30 AM
+              </p>
+            </div>
+
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid #f59e0b;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">SAO Appointment</h4>
+                <span class="badge badge-warning">Meeting</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-calendar"></i> Mar 15, 2026
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-clock"></i> 10:00 AM - 11:00 AM
+              </p>
+            </div>
+
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid #3b82f6;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Science Laboratory</h4>
+                <span class="badge badge-info">Lab</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-calendar"></i> Mar 20, 2026
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-clock"></i> 10:00 AM - 12:00 PM
+              </p>
+            </div>
+
+            <div style="padding: 12px; background: var(--bg-light); border-radius: var(--radius-md); border-left: 4px solid #ef4444;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <h4 style="font-size: 14px; font-weight: 600;">Midterm Examination</h4>
+                <span class="badge badge-danger">Exam</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 4px;">
+                <i class="fas fa-calendar"></i> Mar 22, 2026
+              </p>
+              <p style="font-size: 12px; color: var(--text-gray);">
+                <i class="fas fa-clock"></i> 8:00 AM - 12:00 PM
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

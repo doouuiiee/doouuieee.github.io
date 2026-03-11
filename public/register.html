@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary-dark) 50%, var(--primary-green) 100%);
+    }
+    .auth-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px;
+      color: white;
+    }
+    .auth-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-light);
+      padding: 48px;
+      overflow-y: auto;
+    }
+    .auth-card {
+      background: white;
+      padding: 48px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 550px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(121, 152, 81, 0.1);
+    }
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .role-option {
+      padding: 16px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .role-option:hover {
+      border-color: var(--primary-green);
+      background: var(--bg-light);
+    }
+    .role-option.active {
+      border-color: var(--primary-green);
+      background: var(--secondary-green);
+    }
+    @media (max-width: 768px) {
+      .auth-left {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Side -->
+    <div class="auth-left">
+      <div style="text-align: center; max-width: 500px;">
+        <div style="width: 120px; height: 120px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px;">
+          <i class="fas fa-school" style="font-size: 60px;"></i>
+        </div>
+        <h1 style="font-size: 36px; font-weight: 700; margin-bottom: 16px;">Join SAO System</h1>
+        <p style="font-size: 18px; opacity: 0.9;">Create your account to get started</p>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2 style="font-size: 28px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px;">Create Account</h2>
+        <p style="color: var(--text-gray); margin-bottom: 32px;">Fill in your details to register</p>
+
+        <form id="registerForm">
+          <!-- Role Selection -->
+          <div class="form-group">
+            <label class="form-label">I am a:</label>
+            <div class="role-selector">
+              <div class="role-option active" onclick="selectRole('student')">
+                <i class="fas fa-user-graduate" style="font-size: 24px; color: var(--primary-green); margin-bottom: 8px;"></i>
+                <p style="font-weight: 600; font-size: 14px;">Student</p>
+              </div>
+              <div class="role-option" onclick="selectRole('teacher')">
+                <i class="fas fa-chalkboard-teacher" style="font-size: 24px; color: var(--primary-green); margin-bottom: 8px;"></i>
+                <p style="font-weight: 600; font-size: 14px;">Teacher/Staff</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Fields -->
+          <div id="studentFields">
+            <div class="form-group">
+              <label class="form-label">LRN (Learner Reference Number)</label>
+              <input type="text" class="form-input" placeholder="Enter your 12-digit LRN" maxlength="12" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" placeholder="Enter your full name" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label class="form-label">Grade Level</label>
+                <select class="form-select" required>
+                  <option value="">Select Grade</option>
+                  <option>Grade 7</option>
+                  <option>Grade 8</option>
+                  <option>Grade 9</option>
+                  <option>Grade 10</option>
+                  <option>Grade 11</option>
+                  <option>Grade 12</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Section</label>
+                <input type="text" class="form-input" placeholder="e.g., A, B, C" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Section PIN</label>
+              <input type="text" class="form-input" placeholder="Enter section PIN from adviser" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Strand (for SHS only)</label>
+              <select class="form-select">
+                <option value="">Select Strand (if applicable)</option>
+                <option>STEM</option>
+                <option>ABM</option>
+                <option>HUMSS</option>
+                <option>GAS</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Teacher Fields (Hidden by default) -->
+          <div id="teacherFields" style="display: none;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Office/Department</label>
+              <select class="form-select">
+                <option value="">Select Office</option>
+                <option>Admin Office</option>
+                <option>Students Affairs Office (SAO)</option>
+                <option>Guidance Office</option>
+                <option>Faculty</option>
+                <option>Registrar</option>
+                <option>Library</option>
+                <option>Science Laboratory</option>
+                <option>Computer Laboratory</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Advisory Section (if applicable)</label>
+              <input type="text" class="form-input" placeholder="e.g., Grade 11 - STEM A">
+            </div>
+          </div>
+
+          <!-- Common Fields -->
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="Create a password" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-input" placeholder="Confirm your password" required>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <label style="display: flex; align-items: start; gap: 8px; font-size: 14px; color: var(--text-gray); cursor: pointer;">
+              <input type="checkbox" style="width: 16px; height: 16px; margin-top: 2px;" required>
+              <span>I agree to the Terms of Service and Privacy Policy</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 16px;">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+          <p style="font-size: 14px; color: var(--text-gray);">
+            Already have an account? 
+            <a href="login.html" style="color: var(--primary-green); text-decoration: none; font-weight: 600;">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectRole(role) {
+      document.querySelectorAll('.role-option').forEach(el => el.classList.remove('active'));
+      event.target.closest('.role-option').classList.add('active');
+      
+      if (role === 'student') {
+        document.getElementById('studentFields').style.display = 'block';
+        document.getElementById('teacherFields').style.display = 'none';
+      } else {
+        document.getElementById('studentFields').style.display = 'none';
+        document.getElementById('teacherFields').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>

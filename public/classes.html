@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%232dd4bf%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link">
+              <i class="fas fa-calendar-check"></i>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance.html" class="nav-link">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="classes.html" class="nav-link active">
+              <i class="fas fa-chalkboard"></i>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="calendar.html" class="nav-link">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="timetable.html" class="nav-link">
+              <i class="fas fa-clock"></i>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>My Classes</h1>
+          <p>View your enrolled classes and subjects</p>
+        </div>
+        <div class="header-right">
+          <select style="padding: 10px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px;">
+            <option>2nd Semester 2025-2026</option>
+            <option>1st Semester 2025-2026</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Class Cards Grid -->
+      <div class="grid grid-3" style="margin-bottom: 24px;">
+        <!-- EsP/CL/COOPEd -->
+        <div class="card" style="border-top: 4px solid var(--primary-green);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="people-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">EsP/CL/COOPEd</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Edukasyon sa Pagpapakatao</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mrs. Ruby Z. Nuñez</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">96%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 96%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Capstone Project -->
+        <div class="card" style="border-top: 4px solid var(--accent-teal);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--accent-cream); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="bulb-outline" style="font-size: 24px; color: var(--accent-teal);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Capstone Project</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Research & Development</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--accent-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-teal);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mrs. Kristelyn I. Ventura</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">94%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 94%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Entrepreneurship -->
+        <div class="card" style="border-top: 4px solid var(--accent-sage);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--bg-secondary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="trending-up-outline" style="font-size: 24px; color: var(--accent-sage);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Entrepreneurship</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Business & Innovation</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-sage);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Ms. Cherrie Mae Sumagang</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">98%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 98%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- General Chemistry 2 -->
+        <div class="card" style="border-top: 4px solid var(--primary-dark);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="flask-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">General Chemistry 2</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Advanced Chemistry</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Emmanuel Inoc Jr.</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Science Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 92%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Empowerment Technology -->
+        <div class="card" style="border-top: 4px solid var(--accent-teal-light);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--accent-cream); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="laptop-outline" style="font-size: 24px; color: var(--accent-teal-light);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Empowerment Technology</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">ICT & Digital Literacy</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--accent-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-teal-light);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mrs. Lee Ann T. Tura</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">97%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 97%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Work Immersion -->
+        <div class="card" style="border-top: 4px solid var(--primary-darker);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="briefcase-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Work Immersion</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Practical Experience</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Jeffrey S. Arong</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Coordinator</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- General Physics 2 -->
+        <div class="card" style="border-top: 4px solid var(--primary-green);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="planet-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">General Physics 2</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Advanced Physics</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Charles L. Tañares</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Physics Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">95%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 95%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Physical Education and Health 12 -->
+        <div class="card" style="border-top: 4px solid var(--accent-teal);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--accent-cream); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="fitness-outline" style="font-size: 24px; color: var(--accent-teal);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Physical Education & Health 12</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Sports & Wellness</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--accent-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-teal);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Ms. Jehan S. Tantay</p>
+              <p style="font-size: 12px; color: var(--text-gray);">PE Teacher</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">99%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 99%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+      </div>
+        <!-- Mathematics Class -->
+        <div class="card" style="border-top: 4px solid var(--primary-green);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="calculator-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Mathematics</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Advanced Calculus & Statistics</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Ms. Rodriguez</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Math Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">MWF 8:00 AM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Room 301</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">96%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 96%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Science Class -->
+        <div class="card" style="border-top: 4px solid var(--accent-teal);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--accent-cream); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="flask-outline" style="font-size: 24px; color: var(--accent-teal);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">General Chemistry</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Organic & Inorganic Chemistry</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--accent-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-teal);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Santos</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Science Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">TTH 10:00 AM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Lab 1</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">94%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 94%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- English Class -->
+        <div class="card" style="border-top: 4px solid var(--accent-sage);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--bg-secondary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="book-outline" style="font-size: 24px; color: var(--accent-sage);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">English Literature</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Reading & Composition</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-sage);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mrs. Garcia</p>
+              <p style="font-size: 12px; color: var(--text-gray);">English Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">MWF 1:00 PM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Room 205</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">98%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 98%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Physics Class -->
+        <div class="card" style="border-top: 4px solid var(--primary-dark);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="planet-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Physics</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Mechanics & Thermodynamics</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Reyes</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Physics Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">TTH 2:00 PM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Lab 2</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 92%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Filipino Class -->
+        <div class="card" style="border-top: 4px solid var(--accent-teal-light);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--accent-cream); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="language-outline" style="font-size: 24px; color: var(--accent-teal-light);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Filipino</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Panitikan at Gramatika</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--accent-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--accent-teal-light);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Ms. Cruz</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Filipino Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">MWF 11:00 AM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Room 102</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">97%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 97%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- PE Class -->
+        <div class="card" style="border-top: 4px solid var(--primary-darker);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="fitness-outline" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Physical Education</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Sports & Fitness</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 18px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Coach Mendoza</p>
+              <p style="font-size: 12px; color: var(--text-gray);">PE Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">TTH 3:30 PM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Gym</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+        <div class="card" style="border-top: 4px solid var(--primary-green);">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: var(--secondary-green); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-calculator" style="font-size: 20px; color: var(--primary-dark);"></i>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Mathematics</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Advanced Calculus & Statistics</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="assets/teacher1.jpg" alt="Teacher" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%232dd4bf%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Ms. Rodriguez</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Math Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">MWF 8:00 AM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Room 301</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">96%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 96%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Science Class -->
+        <div class="card" style="border-top: 4px solid #3b82f6;">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-flask" style="font-size: 20px; color: #3b82f6;"></i>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">General Chemistry</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Organic & Inorganic Chemistry</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="assets/teacher2.jpg" alt="Teacher" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%233b82f6%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Santos</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Science Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">TTH 10:00 AM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Lab 1</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">94%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 94%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- English Class -->
+        <div class="card" style="border-top: 4px solid #8e44ad;">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: #f3e5f5; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-book" style="font-size: 20px; color: #8e44ad;"></i>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">English Literature</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Reading & Composition</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="assets/teacher3.jpg" alt="Teacher" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%238e44ad%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mrs. Garcia</p>
+              <p style="font-size: 12px; color: var(--text-gray);">English Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">MWF 1:00 PM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Room 205</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">98%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 98%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Physics Class -->
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: #fef3c7; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-atom" style="font-size: 20px; color: #f59e0b;"></i>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Physics</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Mechanics & Thermodynamics</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="assets/teacher4.jpg" alt="Teacher" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23f59e0b%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Mr. Reyes</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Physics Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">TTH 2:00 PM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Lab 2</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 92%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- Filipino Class -->
+        <div class="card" style="border-top: 4px solid #ef4444;">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: #fee2e2; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-language" style="font-size: 20px; color: #ef4444;"></i>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Filipino</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Panitikan at Gramatika</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="assets/teacher5.jpg" alt="Teacher" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%23ef4444%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Ms. Cruz</p>
+              <p style="font-size: 12px; color: var(--text-gray);">Filipino Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">MWF 11:00 AM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Room 102</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">97%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 97%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+
+        <!-- PE Class -->
+        <div class="card" style="border-top: 4px solid #16a085;">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; background: #d1f2eb; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-running" style="font-size: 20px; color: #16a085;"></i>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Physical Education</h3>
+          <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 16px;">Sports & Fitness</p>
+          
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <img src="assets/teacher6.jpg" alt="Teacher" style="width: 32px; height: 32px; border-radius: 50%;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle fill=%22%2316a085%22 cx=%2216%22 cy=%2216%22 r=%2216%22/%3E%3C/svg%3E'">
+            <div>
+              <p style="font-size: 14px; font-weight: 600;">Coach Mendoza</p>
+              <p style="font-size: 12px; color: var(--text-gray);">PE Teacher</p>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Schedule</p>
+              <p style="font-size: 14px; font-weight: 600;">TTH 3:30 PM</p>
+            </div>
+            <div>
+              <p style="font-size: 12px; color: var(--text-gray);">Room</p>
+              <p style="font-size: 14px; font-weight: 600;">Gym</p>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--text-gray);">Attendance</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--primary-green);">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width: 100%;">View Details</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

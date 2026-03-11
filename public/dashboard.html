@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SAO E-Record System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Crect fill=%22%232dd4bf%22 width=%2240%22 height=%2240%22 rx=%228%22/%3E%3C/svg%3E'">
+        <h2>SAO System</h2>
+      </div>
+      
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link active">
+              <ion-icon name="home-outline"></ion-icon>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link">
+              <ion-icon name="person-outline"></ion-icon>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>Appointments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="attendance.html" class="nav-link">
+              <ion-icon name="checkmark-done-outline"></ion-icon>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="classes.html" class="nav-link">
+              <ion-icon name="book-outline"></ion-icon>
+              <span>Classes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="masterlist.html" class="nav-link">
+              <ion-icon name="people-outline"></ion-icon>
+              <span>Master List</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="calendar.html" class="nav-link">
+              <ion-icon name="calendar-number-outline"></ion-icon>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="timetable.html" class="nav-link">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>Timetable</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="notifications.html" class="nav-link">
+              <ion-icon name="notifications-outline"></ion-icon>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Dashboard</h1>
+          <p>Welcome back, here's what's happening today</p>
+        </div>
+        <div class="header-right">
+          <div class="search-box">
+            <ion-icon name="search-outline"></ion-icon>
+            <input type="text" placeholder="Search anything...">
+          </div>
+          <button class="icon-btn">
+            <ion-icon name="notifications-outline"></ion-icon>
+            <span class="badge">3</span>
+          </button>
+          <div class="user-profile">
+            <div class="user-avatar" style="background: var(--secondary-green); display: flex; align-items: center; justify-content: center;">
+              <ion-icon name="person" style="font-size: 24px; color: var(--primary-darker);"></ion-icon>
+            </div>
+            <div class="user-info">
+              <h4>John Doe</h4>
+              <p>Student</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <h3>12</h3>
+            <p>Total Appointments</p>
+            <span class="stat-trend up">↑ 8% from last month</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <h3>95.7%</h3>
+            <p>Attendance Rate</p>
+            <span class="stat-trend up">↑ 2.3% from last month</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <h3>3</h3>
+            <p>Pending Actions</p>
+            <span class="stat-trend down">↓ 5 from last week</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <ion-icon name="school-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <h3>Grade 11</h3>
+            <p>Current Level</p>
+            <span class="stat-trend">STEM Section A</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-2">
+        <!-- Upcoming Appointments -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Upcoming Appointments</h3>
+              <p class="card-subtitle">Your scheduled meetings</p>
+            </div>
+            <button class="btn btn-outline">View All</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Teacher</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mar 15, 2026</td>
+                  <td>10:00 AM</td>
+                  <td>Ms. Rodriguez</td>
+                  <td><span class="badge badge-warning">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>Mar 18, 2026</td>
+                  <td>2:00 PM</td>
+                  <td>Mr. Santos</td>
+                  <td><span class="badge badge-success">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td>Mar 22, 2026</td>
+                  <td>11:30 AM</td>
+                  <td>Mrs. Garcia</td>
+                  <td><span class="badge badge-info">Scheduled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recent Activity</h3>
+              <p class="card-subtitle">Latest updates and actions</p>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; gap: 12px; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div style="width: 40px; height: 40px; background: var(--secondary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-check" style="color: var(--primary-dark);"></i>
+              </div>
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Appointment Confirmed</h4>
+                <p style="font-size: 13px; color: var(--text-gray);">Your appointment with Ms. Rodriguez has been confirmed</p>
+                <span style="font-size: 12px; color: var(--text-light);">2 hours ago</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div style="width: 40px; height: 40px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-clipboard-check" style="color: var(--info);"></i>
+              </div>
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Attendance Marked</h4>
+                <p style="font-size: 13px; color: var(--text-gray);">Present for Mathematics class</p>
+                <span style="font-size: 12px; color: var(--text-light);">5 hours ago</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; padding: 12px; background: var(--bg-light); border-radius: var(--radius-md);">
+              <div style="width: 40px; height: 40px; background: #fef3c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fas fa-bell" style="color: var(--warning);"></i>
+              </div>
+              <div>
+                <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">New Notification</h4>
+                <p style="font-size: 13px; color: var(--text-gray);">Reminder: Submit your project by Friday</p>
+                <span style="font-size: 12px; color: var(--text-light);">1 day ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance Overview -->
+      <div class="card" style="margin-top: 24px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Attendance Overview</h3>
+            <p class="card-subtitle">Monthly attendance tracking</p>
+          </div>
+          <select style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px;">
+            <option>March 2026</option>
+            <option>February 2026</option>
+            <option>January 2026</option>
+          </select>
+        </div>
+        <div class="grid grid-4">
+          <div style="text-align: center; padding: 20px;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 16px; position: relative;">
+              <svg viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--bg-light)" stroke-width="3"></circle>
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--primary-green)" stroke-width="3" stroke-dasharray="95.7, 100" stroke-linecap="round"></circle>
+              </svg>
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                <h3 style="font-size: 24px; font-weight: 700;">95.7%</h3>
+                <p style="font-size: 12px; color: var(--text-gray);">Present</p>
+              </div>
+            </div>
+            <p style="font-size: 14px; color: var(--text-gray);">Total Present Days</p>
+          </div>
+
+          <div style="text-align: center; padding: 20px;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 16px; position: relative;">
+              <svg viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--bg-light)" stroke-width="3"></circle>
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--danger)" stroke-width="3" stroke-dasharray="3, 100" stroke-linecap="round"></circle>
+              </svg>
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                <h3 style="font-size: 24px; font-weight: 700;">3%</h3>
+                <p style="font-size: 12px; color: var(--text-gray);">Absent</p>
+              </div>
+            </div>
+            <p style="font-size: 14px; color: var(--text-gray);">Total Absent Days</p>
+          </div>
+
+          <div style="text-align: center; padding: 20px;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 16px; position: relative;">
+              <svg viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--bg-light)" stroke-width="3"></circle>
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--warning)" stroke-width="3" stroke-dasharray="1.3, 100" stroke-linecap="round"></circle>
+              </svg>
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                <h3 style="font-size: 24px; font-weight: 700;">1.3%</h3>
+                <p style="font-size: 12px; color: var(--text-gray);">Late</p>
+              </div>
+            </div>
+            <p style="font-size: 14px; color: var(--text-gray);">Total Late Days</p>
+          </div>
+
+          <div style="text-align: center; padding: 20px;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 16px; position: relative;">
+              <svg viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--bg-light)" stroke-width="3"></circle>
+                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--info)" stroke-width="3" stroke-dasharray="0, 100" stroke-linecap="round"></circle>
+              </svg>
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                <h3 style="font-size: 24px; font-weight: 700;">0%</h3>
+                <p style="font-size: 12px; color: var(--text-gray);">Excused</p>
+              </div>
+            </div>
+            <p style="font-size: 14px; color: var(--text-gray);">Excused Absences</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
